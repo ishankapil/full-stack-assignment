@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>AuthService - Secure Authentication</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg-primary:#0a0a0f;--bg-secondary:#111118;--bg-card:#16161f;
+      --accent:#6c63ff;--accent-light:#8b84ff;--accent-glow:rgba(108,99,255,0.15);
+      --success:#22c55e;--error:#ef4444;--warning:#f59e0b;
+      --text-primary:#f0f0f8;--text-secondary:#8888aa;--text-muted:#555570;
+      --border:#22223a;--border-light:#2a2a45;
+      --font-display:'Space Grotesk',sans-serif;--font-body:'Inter',sans-serif;
+      --radius:12px;--radius-sm:8px;
+      --shadow:0 4px 24px rgba(0,0,0,0.4);--shadow-accent:0 0 40px rgba(108,99,255,0.12);
+    }
+    body{font-family:var(--font-body);background:var(--bg-primary);color:var(--text-primary);line-height:1.6;min-height:100vh;-webkit-font-smoothing:antialiased}
+    input,button,select,textarea{font-family:inherit}
+    a{color:var(--accent-light);text-decoration:none;cursor:pointer}
+    a:hover{text-decoration:underline}
+    ::-webkit-scrollbar{width:6px}
+    ::-webkit-scrollbar-track{background:var(--bg-secondary)}
+    ::-webkit-scrollbar-thumb{background:var(--border-light);border-radius:3px}
+
+    /* PAGES */
+    .page{display:none}
+    .page.active{display:block}
+
+    /* AUTH */
+    .auth-container{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:2rem}
+    .auth-bg{position:absolute;inset:0;pointer-events:none}
+    .auth-orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.15}
+    .orb-1{width:500px;height:500px;background:radial-gradient(circle,#6c63ff,transparent 70%);top:-150px;right:-100px}
+    .orb-2{width:400px;height:400px;background:radial-gradient(circle,#a855f7,transparent 70%);bottom:-100px;left:-100px}
+    .auth-card{background:var(--bg-card);border:1px solid var(--border);border-radius:20px;padding:2.5rem;width:100%;max-width:420px;box-shadow:var(--shadow),var(--shadow-accent);position:relative;z-index:1}
+    .auth-header{text-align:center;margin-bottom:2rem}
+    .auth-logo{font-size:2.5rem;color:var(--accent);margin-bottom:.75rem;display:block}
+    .auth-header h1{font-family:var(--font-display);font-size:1.6rem;font-weight:700;color:var(--text-primary);margin-bottom:.3rem}
+    .auth-header p{color:var(--text-secondary);font-size:.9rem}
+    .auth-form{display:flex;flex-direction:column;gap:1.1rem}
+    .form-group{display:flex;flex-direction:column;gap:.4rem}
+    .form-group label{font-size:.82rem;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.05em}
+    .form-group input{background:var(--bg-secondary);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.75rem 1rem;color:var(--text-primary);font-size:.95rem;transition:border-color .2s,box-shadow .2s;outline:none}
+    .form-group input::placeholder{color:var(--text-muted)}
+    .form-group input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+    .form-group.has-error input{border-color:var(--error)}
+    .error-msg{font-size:.78rem;color:var(--error)}
+    .alert{padding:.75rem 1rem;border-radius:var(--radius-sm);font-size:.88rem;margin-bottom:1rem}
+    .alert-error{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);color:#fca5a5}
+    .btn-primary{background:var(--accent);color:#fff;border:none;padding:.85rem;border-radius:var(--radius-sm);font-size:.95rem;font-weight:600;cursor:pointer;transition:background .2s,transform .1s,box-shadow .2s;display:flex;align-items:center;justify-content:center;margin-top:.5rem;letter-spacing:.01em;width:100%}
+    .btn-primary:hover:not(:disabled){background:var(--accent-light);box-shadow:0 4px 20px rgba(108,99,255,.4)}
+    .btn-primary:active:not(:disabled){transform:translateY(1px)}
+    .btn-primary:disabled{opacity:.6;cursor:not-allowed}
+    .spinner{width:18px;height:18px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite;display:inline-block}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .auth-switch{text-align:center;margin-top:1.5rem;font-size:.88rem;color:var(--text-secondary)}
+    .role-selector{display:flex;gap:.5rem}
+    .role-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:.3rem;padding:.7rem .5rem;background:var(--bg-secondary);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text-secondary);cursor:pointer;transition:all .2s;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+    .role-btn:hover{border-color:var(--accent);color:var(--text-primary)}
+    .role-btn.active{border-color:var(--accent);background:var(--accent-glow);color:var(--accent-light)}
+
+    /* NAVBAR */
+    .navbar{display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:64px;background:rgba(17,17,24,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+    .navbar-brand{display:flex;align-items:center;gap:.5rem;font-family:var(--font-display);font-weight:700;font-size:1.1rem;color:var(--text-primary)}
+    .brand-icon{font-size:1.4rem;color:var(--accent)}
+    .navbar-right{display:flex;align-items:center;gap:1rem}
+    .user-info{display:flex;align-items:center;gap:.6rem}
+    .user-name{font-size:.9rem;color:var(--text-secondary);font-weight:500}
+    .role-badge{font-size:.7rem;font-weight:600;padding:2px 10px;border-radius:20px;letter-spacing:.05em;text-transform:uppercase}
+    .logout-btn{background:transparent;border:1px solid var(--border-light);color:var(--text-secondary);padding:6px 16px;border-radius:var(--radius-sm);cursor:pointer;font-size:.85rem;transition:all .2s}
+    .logout-btn:hover{border-color:var(--accent);color:var(--accent-light)}
+
+    /* DASHBOARD */
+    .dashboard{min-height:calc(100vh - 64px);padding:2rem}
+    .dashboard-content{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:1.5rem}
+    .welcome-banner{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:1.75rem 2rem;display:flex;align-items:center;justify-content:space-between;box-shadow:var(--shadow)}
+    .welcome-left{display:flex;align-items:center;gap:1.25rem}
+    .role-icon{font-size:2.5rem;width:60px;height:60px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.04);border-radius:50%;border:1px solid var(--border)}
+    .welcome-sub{font-size:.8rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.15rem}
+    .welcome-name{font-family:var(--font-display);font-size:1.6rem;font-weight:700;color:var(--text-primary);line-height:1.2}
+    .token-info{display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:var(--success);background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.2);border-radius:20px;padding:6px 14px}
+    .token-dot{width:7px;height:7px;background:var(--success);border-radius:50%;animation:pulse 2s ease infinite}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+    .tabs{display:flex;gap:.5rem;border-bottom:1px solid var(--border)}
+    .tab-btn{background:none;border:none;color:var(--text-secondary);padding:.6rem 1.2rem;font-size:.9rem;font-weight:500;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .2s}
+    .tab-btn:hover{color:var(--text-primary)}
+    .tab-btn.active{color:var(--accent-light);border-bottom-color:var(--accent)}
+    .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem}
+    .stat-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;box-shadow:var(--shadow)}
+    .stat-value{font-family:var(--font-display);font-size:1.05rem;font-weight:700;color:var(--text-primary);word-break:break-all}
+    .stat-label{font-size:.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em;margin-top:.4rem}
+    .stat-sub{font-size:.78rem;color:var(--text-secondary);margin-top:.2rem}
+    .section{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:1.75rem;box-shadow:var(--shadow)}
+    .section-title{font-family:var(--font-display);font-size:1rem;font-weight:600;color:var(--text-primary);margin-bottom:.4rem}
+    .section-desc{font-size:.88rem;color:var(--text-secondary);margin-bottom:1.25rem;line-height:1.5}
+    .features-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.6rem}
+    .feature-item{display:flex;align-items:center;gap:.6rem;background:var(--bg-secondary);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.65rem .9rem;font-size:.85rem;color:var(--text-secondary)}
+    .feature-check{font-weight:700;font-size:.9rem}
+    .info-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.8rem}
+    .info-item{display:flex;flex-direction:column;gap:.3rem;background:var(--bg-secondary);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.85rem 1rem}
+    .info-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted)}
+    .info-value{font-size:.9rem;font-weight:600;color:var(--text-primary)}
+    .info-value.success{color:var(--success)}
+    .users-table-wrap{overflow-x:auto;border-radius:var(--radius-sm);border:1px solid var(--border)}
+    .users-table{width:100%;border-collapse:collapse}
+    .users-table th{background:var(--bg-secondary);text-align:left;padding:.75rem 1rem;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);border-bottom:1px solid var(--border)}
+    .users-table td{padding:.85rem 1rem;font-size:.88rem;color:var(--text-secondary);border-bottom:1px solid var(--border)}
+    .users-table tr:last-child td{border-bottom:none}
+    .users-table tr:hover td{background:rgba(255,255,255,.02);color:var(--text-primary)}
+    .role-pill{display:inline-flex;align-items:center;gap:.3rem;border-radius:12px;padding:3px 10px;font-size:.75rem;font-weight:600}
+    .empty-state{text-align:center;padding:2rem;color:var(--text-muted);font-size:.9rem}
+
+    /* hidden util */
+    .hidden{display:none!important}
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar hidden" id="navbar">
+  <div class="navbar-brand"><span class="brand-icon">⬡</span><span>AuthService</span></div>
+  <div class="navbar-right">
+    <div class="user-info">
+      <span class="user-name" id="nav-username"></span>
+      <span class="role-badge" id="nav-role"></span>
+    </div>
+    <button class="logout-btn" onclick="doLogout()">Logout</button>
+  </div>
+</nav>
+
+<!-- LOGIN PAGE -->
+<div class="page active" id="page-login">
+  <div class="auth-container">
+    <div class="auth-bg"><div class="auth-orb orb-1"></div><div class="auth-orb orb-2"></div></div>
+    <div class="auth-card">
+      <div class="auth-header">
+        <span class="auth-logo">⬡</span>
+        <h1>Welcome back</h1><p>Sign in to your account</p>
+      </div>
+      <div class="alert alert-error hidden" id="login-error"></div>
+      <div class="auth-form">
+        <div class="form-group" id="fg-login-email">
+          <label>Email</label>
+          <input type="text" id="login-email" placeholder="you@example.com" oninput="clearErr('fg-login-email','login-email-err')"/>
+          <span class="error-msg hidden" id="login-email-err"></span>
+        </div>
+        <div class="form-group" id="fg-login-password">
+          <label>Password</label>
+          <input type="password" id="login-password" placeholder="••••••••" oninput="clearErr('fg-login-password','login-password-err')"/>
+          <span class="error-msg hidden" id="login-password-err"></span>
+        </div>
+        <button class="btn-primary" id="login-btn" onclick="doLogin()">Sign In</button>
+      </div>
+      <p class="auth-switch">Don't have an account? <a onclick="showPage('register')">Create one</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- REGISTER PAGE -->
+<div class="page hidden" id="page-register">
+  <div class="auth-container">
+    <div class="auth-bg"><div class="auth-orb orb-1"></div><div class="auth-orb orb-2"></div></div>
+    <div class="auth-card">
+      <div class="auth-header">
+        <span class="auth-logo">⬡</span>
+        <h1>Create account</h1><p>Join the AuthService platform</p>
+      </div>
+      <div class="alert alert-error hidden" id="register-error"></div>
+      <div class="auth-form">
+        <div class="form-group" id="fg-reg-name">
+          <label>Full Name</label>
+          <input type="text" id="reg-name" placeholder="John Doe" oninput="clearErr('fg-reg-name','reg-name-err')"/>
+          <span class="error-msg hidden" id="reg-name-err"></span>
+        </div>
+        <div class="form-group" id="fg-reg-email">
+          <label>Email</label>
+          <input type="text" id="reg-email" placeholder="you@example.com" oninput="clearErr('fg-reg-email','reg-email-err')"/>
+          <span class="error-msg hidden" id="reg-email-err"></span>
+        </div>
+        <div class="form-group" id="fg-reg-password">
+          <label>Password</label>
+          <input type="password" id="reg-password" placeholder="Min 6 characters" oninput="clearErr('fg-reg-password','reg-password-err')"/>
+          <span class="error-msg hidden" id="reg-password-err"></span>
+        </div>
+        <div class="form-group">
+          <label>Role</label>
+          <div class="role-selector">
+            <button class="role-btn active" id="role-USER" onclick="selectRole('USER')">👤<span>USER</span></button>
+            <button class="role-btn" id="role-THEATRE_OWNER" onclick="selectRole('THEATRE_OWNER')">🎭<span>THEATRE OWNER</span></button>
+            <button class="role-btn" id="role-ADMIN" onclick="selectRole('ADMIN')">🛡️<span>ADMIN</span></button>
+          </div>
+        </div>
+        <button class="btn-primary" id="register-btn" onclick="doRegister()">Create Account</button>
+      </div>
+      <p class="auth-switch">Already have an account? <a onclick="showPage('login')">Sign in</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD PAGE -->
+<div class="page hidden" id="page-dashboard">
+  <div class="dashboard">
+    <div class="dashboard-content">
+
+      <!-- Welcome banner -->
+      <div class="welcome-banner" id="welcome-banner">
+        <div class="welcome-left">
+          <div class="role-icon" id="dash-icon"></div>
+          <div>
+            <div class="welcome-sub">Welcome back</div>
+            <h1 class="welcome-name" id="dash-name"></h1>
+            <div id="dash-role-label" style="font-size:.85rem;font-weight:500;margin-top:.2rem"></div>
+          </div>
+        </div>
+        <div class="welcome-right">
+          <div class="token-info"><span class="token-dot"></span><span>JWT Active</span></div>
+        </div>
+      </div>
+
+      <!-- Admin tabs -->
+      <div class="tabs hidden" id="admin-tabs">
+        <button class="tab-btn active" onclick="switchTab('overview')">Overview</button>
+        <button class="tab-btn" onclick="switchTab('users')">Users</button>
+      </div>
+
+      <!-- Overview tab -->
+      <div id="tab-overview">
+        <div class="stats-grid" id="stats-grid"></div>
+        <div class="section" style="margin-top:1.5rem">
+          <h2 class="section-title">Your Access Permissions</h2>
+          <p class="section-desc" id="dash-desc"></p>
+          <div class="features-grid" id="features-grid"></div>
+        </div>
+        <div class="section" style="margin-top:1.5rem">
+          <h2 class="section-title">Authentication Details</h2>
+          <div class="info-grid">
+            <div class="info-item"><span class="info-label">Auth Method</span><span class="info-value">JWT Bearer Token</span></div>
+            <div class="info-item"><span class="info-label">Encryption</span><span class="info-value">BCrypt + HS256</span></div>
+            <div class="info-item"><span class="info-label">Token Expiry</span><span class="info-value">24 hours</span></div>
+            <div class="info-item"><span class="info-label">RBAC Status</span><span class="info-value success">Enabled</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Users tab (admin only) -->
+      <div id="tab-users" class="hidden">
+        <div class="section">
+          <h2 class="section-title">All Registered Users</h2>
+          <div id="users-content"><div class="empty-state">Loading users...</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  const API = 'http://localhost:8080';
+  const roleConfig = {
+    ADMIN:         { color:'#ef4444', icon:'🛡️', label:'Administrator',   desc:'Full system access — manage users, roles, and all platform data.',       features:['User Management','Role Assignment','System Logs','All Dashboards'] },
+    THEATRE_OWNER: { color:'#f59e0b', icon:'🎭', label:'Theatre Owner',    desc:'Manage your theatre properties, showtimes, and booking data.',            features:['Theatre Management','Showtime Control','Revenue Reports','Booking Data'] },
+    USER:          { color:'#6c63ff', icon:'👤', label:'Standard User',    desc:'Browse available theatres and manage your bookings.',                     features:['Browse Theatres','Book Tickets','View History','Profile Settings'] },
+  };
+  let selectedRole = 'USER';
+
+  /* ── AUTH STATE ── */
+  function getUser() { try { return JSON.parse(localStorage.getItem('user')); } catch(e){ return null; } }
+  function getToken() { return localStorage.getItem('token'); }
+
+  function saveAuth(data) {
+    localStorage.setItem('token', data.token);
+    localStorage.setItem('user', JSON.stringify({ name: data.name, email: data.email, role: data.role }));
+  }
+
+  function clearAuth() {
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+  }
+
+  /* ── ROUTING ── */
+  function showPage(page) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+    const el = document.getElementById('page-' + page);
+    if (el) { el.classList.remove('hidden'); el.classList.add('active'); }
+    document.getElementById('navbar').classList.toggle('hidden', page !== 'dashboard');
+    if (page === 'dashboard') buildDashboard();
+  }
+
+  /* ── INIT ── */
+  window.addEventListener('DOMContentLoaded', () => {
+    const user = getUser();
+    const token = getToken();
+    if (user && token) showPage('dashboard');
+    else showPage('login');
+  });
+
+  /* ── HELPERS ── */
+  function clearErr(fgId, errId) {
+    document.getElementById(fgId).classList.remove('has-error');
+    const e = document.getElementById(errId);
+    if (e) { e.textContent = ''; e.classList.add('hidden'); }
+  }
+
+  function showFieldErr(fgId, errId, msg) {
+    document.getElementById(fgId).classList.add('has-error');
+    const e = document.getElementById(errId);
+    if (e) { e.textContent = msg; e.classList.remove('hidden'); }
+  }
+
+  function showAlert(id, msg) {
+    const el = document.getElementById(id);
+    el.textContent = msg; el.classList.remove('hidden');
+  }
+
+  function hideAlert(id) { document.getElementById(id).classList.add('hidden'); }
+
+  function setLoading(btnId, loading) {
+    const btn = document.getElementById(btnId);
+    if (loading) { btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>'; }
+    else { btn.disabled = false; }
+  }
+
+  async function apiFetch(path, method, body) {
+    const headers = { 'Content-Type': 'application/json' };
+    const token = getToken();
+    if (token) headers['Authorization'] = 'Bearer ' + token;
+    const res = await fetch(API + path, { method, headers, body: body ? JSON.stringify(body) : undefined });
+    const data = await res.json();
+    if (!res.ok) throw { response: { data, status: res.status } };
+    return data;
+  }
+
+  /* ── ROLE SELECT ── */
+  function selectRole(role) {
+    selectedRole = role;
+    document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('role-' + role).classList.add('active');
+  }
+
+  /* ── LOGIN ── */
+  async function doLogin() {
+    hideAlert('login-error');
+    const email = document.getElementById('login-email').value.trim();
+    const password = document.getElementById('login-password').value;
+    let valid = true;
+    if (!email) { showFieldErr('fg-login-email','login-email-err','Email is required'); valid=false; }
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showFieldErr('fg-login-email','login-email-err','Invalid email format'); valid=false; }
+    if (!password) { showFieldErr('fg-login-password','login-password-err','Password is required'); valid=false; }
+    if (!valid) return;
+
+    setLoading('login-btn', true);
+    try {
+      const data = await apiFetch('/auth/login','POST',{ email, password });
+      saveAuth(data);
+      showPage('dashboard');
+    } catch(err) {
+      showAlert('login-error', err.response?.data?.error || 'Login failed. Please try again.');
+      document.getElementById('login-btn').textContent = 'Sign In';
+    } finally { setLoading('login-btn', false); document.getElementById('login-btn').textContent = 'Sign In'; }
+  }
+
+  /* ── REGISTER ── */
+  async function doRegister() {
+    hideAlert('register-error');
+    const name = document.getElementById('reg-name').value.trim();
+    const email = document.getElementById('reg-email').value.trim();
+    const password = document.getElementById('reg-password').value;
+    let valid = true;
+    if (!name) { showFieldErr('fg-reg-name','reg-name-err','Name is required'); valid=false; }
+    if (!email) { showFieldErr('fg-reg-email','reg-email-err','Email is required'); valid=false; }
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showFieldErr('fg-reg-email','reg-email-err','Invalid email format'); valid=false; }
+    if (!password) { showFieldErr('fg-reg-password','reg-password-err','Password is required'); valid=false; }
+    else if (password.length < 6) { showFieldErr('fg-reg-password','reg-password-err','Password must be at least 6 characters'); valid=false; }
+    if (!valid) return;
+
+    setLoading('register-btn', true);
+    try {
+      const data = await apiFetch('/auth/register','POST',{ name, email, password, role: selectedRole });
+      saveAuth(data);
+      showPage('dashboard');
+    } catch(err) {
+      const d = err.response?.data;
+      if (d?.details) {
+        if (d.details.name) showFieldErr('fg-reg-name','reg-name-err', d.details.name);
+        if (d.details.email) showFieldErr('fg-reg-email','reg-email-err', d.details.email);
+        if (d.details.password) showFieldErr('fg-reg-password','reg-password-err', d.details.password);
+      } else {
+        showAlert('register-error', d?.error || 'Registration failed. Please try again.');
+      }
+      document.getElementById('register-btn').textContent = 'Create Account';
+    } finally { setLoading('register-btn', false); document.getElementById('register-btn').textContent = 'Create Account'; }
+  }
+
+  /* ── LOGOUT ── */
+  function doLogout() {
+    clearAuth();
+    showPage('login');
+  }
+
+  /* ── DASHBOARD ── */
+  function buildDashboard() {
+    const user = getUser();
+    if (!user) { showPage('login'); return; }
+    const cfg = roleConfig[user.role] || roleConfig.USER;
+
+    // Navbar
+    document.getElementById('nav-username').textContent = user.name;
+    const nb = document.getElementById('nav-role');
+    nb.textContent = user.role;
+    nb.style.background = cfg.color + '22';
+    nb.style.color = cfg.color;
+    nb.style.border = `1px solid ${cfg.color}44`;
+
+    // Welcome banner
+    document.getElementById('welcome-banner').style.borderLeftColor = cfg.color;
+    document.getElementById('dash-icon').textContent = cfg.icon;
+    document.getElementById('dash-name').textContent = user.name;
+    const rl = document.getElementById('dash-role-label');
+    rl.textContent = cfg.label; rl.style.color = cfg.color;
+
+    // Admin tabs
+    document.getElementById('admin-tabs').classList.toggle('hidden', user.role !== 'ADMIN');
+
+    // Stats
+    const stats = [
+      { label:'Email', value: user.email },
+      { label:'Role',  value: user.role, sub: cfg.label },
+      { label:'Status',value: 'Active',  sub: 'Authenticated' },
+    ];
+    if (user.role === 'ADMIN') stats.push({ label:'Users', value: '...', sub:'Loading', id:'stat-users' });
+    document.getElementById('stats-grid').innerHTML = stats.map(s =>
+      `<div class="stat-card"${s.id?` id="${s.id}"`:''}><div class="stat-value">${s.value}</div><div class="stat-label">${s.label}</div>${s.sub?`<div class="stat-sub">${s.sub}</div>`:''}</div>`
+    ).join('');
+
+    // Description & features
+    document.getElementById('dash-desc').textContent = cfg.desc;
+    document.getElementById('features-grid').innerHTML = cfg.features.map(f =>
+      `<div class="feature-item"><span class="feature-check" style="color:${cfg.color}">✓</span><span>${f}</span></div>`
+    ).join('');
+
+    // Load users for admin
+    if (user.role === 'ADMIN') loadUsers();
+  }
+
+  let allUsers = [];
+  async function loadUsers() {
+    try {
+      allUsers = await apiFetch('/auth/users','GET');
+      const stat = document.getElementById('stat-users');
+      if (stat) { stat.querySelector('.stat-value').textContent = allUsers.length; stat.querySelector('.stat-sub').textContent = 'Registered'; }
+      renderUsersTable(allUsers);
+    } catch(e) {
+      document.getElementById('users-content').innerHTML = '<div class="empty-state">Could not load users.</div>';
+    }
+  }
+
+  function renderUsersTable(users) {
+    if (!users.length) { document.getElementById('users-content').innerHTML = '<div class="empty-state">No users found</div>'; return; }
+    const rows = users.map(u => {
+      const rc = roleConfig[u.role] || roleConfig.USER;
+      return `<tr>
+        <td style="color:var(--text-muted);font-size:.8rem">${u.id}</td>
+        <td>${u.name}</td>
+        <td style="font-family:monospace">${u.email}</td>
+        <td><span class="role-pill" style="color:${rc.color};background:${rc.color}18;border:1px solid ${rc.color}44">${rc.icon} ${u.role}</span></td>
+      </tr>`;
+    }).join('');
+    document.getElementById('users-content').innerHTML = `
+      <div class="users-table-wrap">
+        <table class="users-table">
+          <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Role</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>`;
+  }
+
+  let activeTab = 'overview';
+  function switchTab(tab) {
+    activeTab = tab;
+    document.querySelectorAll('.tab-btn').forEach((b,i) => {
+      b.classList.toggle('active', ['overview','users'][i] === tab);
+    });
+    document.getElementById('tab-overview').classList.toggle('hidden', tab !== 'overview');
+    document.getElementById('tab-users').classList.toggle('hidden', tab !== 'users');
+  }
+
+  // Allow Enter key on inputs
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      const active = document.querySelector('.page.active');
+      if (active?.id === 'page-login') doLogin();
+      else if (active?.id === 'page-register') doRegister();
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "movie-seat-booking-system",
+  "version": "1.0.0",
+  "description": "Full Stack Movie Seat Booking System with Concurrency Control",
+  "scripts": {
+    "install:all": "npm install --prefix backend && npm install --prefix frontend && npm install --prefix mq-service && npm install --prefix notification-service",
+    "dev:broker": "npm run dev --prefix mq-service",
+    "dev:backend": "npm run dev --prefix backend",
+    "dev:notification": "npm run dev --prefix notification-service",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "start": "concurrently \"npm run dev:broker\" \"npm run dev:backend\" \"npm run dev:notification\" \"npm run dev:frontend\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "pdfkit": "^0.15.0"
+  }
+}

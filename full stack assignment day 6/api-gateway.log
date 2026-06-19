@@ -1,0 +1,29 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.0)
+
+2026-06-16T10:21:38.881+05:30  INFO 24888 --- [api-gateway] [           main] com.example.gateway.GatewayApplication   : Starting GatewayApplication v0.0.1-SNAPSHOT using Java 23.0.1 with PID 24888 (C:\Users\HP\.gemini\antigravity\scratch\movie-booking-app\api-gateway\target\api-gateway-0.0.1-SNAPSHOT.jar started by HP in C:\Users\HP\.gemini\antigravity\scratch\movie-booking-app)
+2026-06-16T10:21:38.888+05:30  INFO 24888 --- [api-gateway] [           main] com.example.gateway.GatewayApplication   : No active profile set, falling back to 1 default profile: "default"
+2026-06-16T10:21:41.341+05:30  INFO 24888 --- [api-gateway] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=7e9b53e9-a2b1-37f9-8b68-d8a229bb62be
+2026-06-16T10:21:43.544+05:30  INFO 24888 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [After]
+2026-06-16T10:21:43.545+05:30  INFO 24888 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Before]
+2026-06-16T10:21:43.547+05:30  INFO 24888 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Between]
+2026-06-16T10:21:43.548+05:30  INFO 24888 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Cookie]
+2026-06-16T10:21:43.549+05:30  INFO 24888 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Header]
+2026-06-16T10:21:43.550+05:30  INFO 24888 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Host]
+2026-06-16T10:21:43.550+05:30  INFO 24888 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Method]
+2026-06-16T10:21:43.551+05:30  INFO 24888 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Path]
+2026-06-16T10:21:43.552+05:30  INFO 24888 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Query]
+2026-06-16T10:21:43.553+05:30  INFO 24888 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [ReadBody]
+2026-06-16T10:21:43.554+05:30  INFO 24888 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [RemoteAddr]
+2026-06-16T10:21:43.555+05:30  INFO 24888 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [XForwardedRemoteAddr]
+2026-06-16T10:21:43.556+05:30  INFO 24888 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Weight]
+2026-06-16T10:21:43.557+05:30  INFO 24888 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [CloudFoundryRouteService]
+2026-06-16T10:21:44.893+05:30  INFO 24888 --- [api-gateway] [           main] o.s.b.web.embedded.netty.NettyWebServer  : Netty started on port 8080 (http)
+2026-06-16T10:21:45.007+05:30  INFO 24888 --- [api-gateway] [           main] com.example.gateway.GatewayApplication   : Started GatewayApplication in 7.546 seconds (process running for 9.453)

@@ -1,0 +1,1994 @@
+{
+  "shows": [
+    {
+      "id": "show-1",
+      "movieTitle": "Interstellar (Sci-Fi / Drama)",
+      "moviePosterUrl": "https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=300&auto=format&fit=crop",
+      "screen": "Screen 1 (IMAX Laser)",
+      "time": "14:30",
+      "priceMatrix": {
+        "STANDARD": 10,
+        "PREMIUM": 15,
+        "VIP": 25
+      }
+    },
+    {
+      "id": "show-2",
+      "movieTitle": "Inception (Sci-Fi / Action)",
+      "moviePosterUrl": "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=300&auto=format&fit=crop",
+      "screen": "Screen 2 (Dolby Atmos)",
+      "time": "18:00",
+      "priceMatrix": {
+        "STANDARD": 10,
+        "PREMIUM": 15,
+        "VIP": 25
+      }
+    },
+    {
+      "id": "show-3",
+      "movieTitle": "The Dark Knight (Action / Thriller)",
+      "moviePosterUrl": "https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?q=80&w=300&auto=format&fit=crop",
+      "screen": "Screen 1 (IMAX Laser)",
+      "time": "21:00",
+      "priceMatrix": {
+        "STANDARD": 10,
+        "PREMIUM": 15,
+        "VIP": 25
+      }
+    }
+  ],
+  "seats": {
+    "show-1": [
+      {
+        "id": "A1",
+        "row": "A",
+        "number": 1,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "A2",
+        "row": "A",
+        "number": 2,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "A3",
+        "row": "A",
+        "number": 3,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "A4",
+        "row": "A",
+        "number": 4,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "A5",
+        "row": "A",
+        "number": 5,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "A6",
+        "row": "A",
+        "number": 6,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "A7",
+        "row": "A",
+        "number": 7,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "A8",
+        "row": "A",
+        "number": 8,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "A9",
+        "row": "A",
+        "number": 9,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "A10",
+        "row": "A",
+        "number": 10,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "B1",
+        "row": "B",
+        "number": 1,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "B2",
+        "row": "B",
+        "number": 2,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "B3",
+        "row": "B",
+        "number": 3,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "B4",
+        "row": "B",
+        "number": 4,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "B5",
+        "row": "B",
+        "number": 5,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "B6",
+        "row": "B",
+        "number": 6,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "B7",
+        "row": "B",
+        "number": 7,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "B8",
+        "row": "B",
+        "number": 8,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "B9",
+        "row": "B",
+        "number": 9,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "B10",
+        "row": "B",
+        "number": 10,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "C1",
+        "row": "C",
+        "number": 1,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "C2",
+        "row": "C",
+        "number": 2,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "C3",
+        "row": "C",
+        "number": 3,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "C4",
+        "row": "C",
+        "number": 4,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "C5",
+        "row": "C",
+        "number": 5,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "C6",
+        "row": "C",
+        "number": 6,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "C7",
+        "row": "C",
+        "number": 7,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "C8",
+        "row": "C",
+        "number": 8,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "C9",
+        "row": "C",
+        "number": 9,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "C10",
+        "row": "C",
+        "number": 10,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "D1",
+        "row": "D",
+        "number": 1,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "D2",
+        "row": "D",
+        "number": 2,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "D3",
+        "row": "D",
+        "number": 3,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "D4",
+        "row": "D",
+        "number": 4,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "D5",
+        "row": "D",
+        "number": 5,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "D6",
+        "row": "D",
+        "number": 6,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "D7",
+        "row": "D",
+        "number": 7,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "D8",
+        "row": "D",
+        "number": 8,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "D9",
+        "row": "D",
+        "number": 9,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "D10",
+        "row": "D",
+        "number": 10,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "E1",
+        "row": "E",
+        "number": 1,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "E2",
+        "row": "E",
+        "number": 2,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "E3",
+        "row": "E",
+        "number": 3,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "E4",
+        "row": "E",
+        "number": 4,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "E5",
+        "row": "E",
+        "number": 5,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "E6",
+        "row": "E",
+        "number": 6,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "E7",
+        "row": "E",
+        "number": 7,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "E8",
+        "row": "E",
+        "number": 8,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "E9",
+        "row": "E",
+        "number": 9,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "E10",
+        "row": "E",
+        "number": 10,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "F1",
+        "row": "F",
+        "number": 1,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "F2",
+        "row": "F",
+        "number": 2,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "F3",
+        "row": "F",
+        "number": 3,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "F4",
+        "row": "F",
+        "number": 4,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "F5",
+        "row": "F",
+        "number": 5,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "F6",
+        "row": "F",
+        "number": 6,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "F7",
+        "row": "F",
+        "number": 7,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "F8",
+        "row": "F",
+        "number": 8,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "F9",
+        "row": "F",
+        "number": 9,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "F10",
+        "row": "F",
+        "number": 10,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "G1",
+        "row": "G",
+        "number": 1,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "G2",
+        "row": "G",
+        "number": 2,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "G3",
+        "row": "G",
+        "number": 3,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "G4",
+        "row": "G",
+        "number": 4,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "G5",
+        "row": "G",
+        "number": 5,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "G6",
+        "row": "G",
+        "number": 6,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "G7",
+        "row": "G",
+        "number": 7,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "G8",
+        "row": "G",
+        "number": 8,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "G9",
+        "row": "G",
+        "number": 9,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "G10",
+        "row": "G",
+        "number": 10,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "H1",
+        "row": "H",
+        "number": 1,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "H2",
+        "row": "H",
+        "number": 2,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "H3",
+        "row": "H",
+        "number": 3,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "H4",
+        "row": "H",
+        "number": 4,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "H5",
+        "row": "H",
+        "number": 5,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "H6",
+        "row": "H",
+        "number": 6,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "H7",
+        "row": "H",
+        "number": 7,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "H8",
+        "row": "H",
+        "number": 8,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "H9",
+        "row": "H",
+        "number": 9,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "H10",
+        "row": "H",
+        "number": 10,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      }
+    ],
+    "show-2": [
+      {
+        "id": "A1",
+        "row": "A",
+        "number": 1,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "A2",
+        "row": "A",
+        "number": 2,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "A3",
+        "row": "A",
+        "number": 3,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "A4",
+        "row": "A",
+        "number": 4,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "A5",
+        "row": "A",
+        "number": 5,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "A6",
+        "row": "A",
+        "number": 6,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "A7",
+        "row": "A",
+        "number": 7,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "A8",
+        "row": "A",
+        "number": 8,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "A9",
+        "row": "A",
+        "number": 9,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "A10",
+        "row": "A",
+        "number": 10,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "B1",
+        "row": "B",
+        "number": 1,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "B2",
+        "row": "B",
+        "number": 2,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "B3",
+        "row": "B",
+        "number": 3,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "B4",
+        "row": "B",
+        "number": 4,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "B5",
+        "row": "B",
+        "number": 5,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "B6",
+        "row": "B",
+        "number": 6,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "B7",
+        "row": "B",
+        "number": 7,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "B8",
+        "row": "B",
+        "number": 8,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "B9",
+        "row": "B",
+        "number": 9,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "B10",
+        "row": "B",
+        "number": 10,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "C1",
+        "row": "C",
+        "number": 1,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "C2",
+        "row": "C",
+        "number": 2,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "C3",
+        "row": "C",
+        "number": 3,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "C4",
+        "row": "C",
+        "number": 4,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "C5",
+        "row": "C",
+        "number": 5,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "C6",
+        "row": "C",
+        "number": 6,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "C7",
+        "row": "C",
+        "number": 7,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "C8",
+        "row": "C",
+        "number": 8,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "C9",
+        "row": "C",
+        "number": 9,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "C10",
+        "row": "C",
+        "number": 10,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "D1",
+        "row": "D",
+        "number": 1,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "D2",
+        "row": "D",
+        "number": 2,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "D3",
+        "row": "D",
+        "number": 3,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "D4",
+        "row": "D",
+        "number": 4,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "D5",
+        "row": "D",
+        "number": 5,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "D6",
+        "row": "D",
+        "number": 6,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "D7",
+        "row": "D",
+        "number": 7,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "D8",
+        "row": "D",
+        "number": 8,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "D9",
+        "row": "D",
+        "number": 9,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "D10",
+        "row": "D",
+        "number": 10,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "E1",
+        "row": "E",
+        "number": 1,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "E2",
+        "row": "E",
+        "number": 2,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "E3",
+        "row": "E",
+        "number": 3,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "E4",
+        "row": "E",
+        "number": 4,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "E5",
+        "row": "E",
+        "number": 5,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "E6",
+        "row": "E",
+        "number": 6,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "E7",
+        "row": "E",
+        "number": 7,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "E8",
+        "row": "E",
+        "number": 8,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "E9",
+        "row": "E",
+        "number": 9,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "E10",
+        "row": "E",
+        "number": 10,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "F1",
+        "row": "F",
+        "number": 1,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "F2",
+        "row": "F",
+        "number": 2,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "F3",
+        "row": "F",
+        "number": 3,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "F4",
+        "row": "F",
+        "number": 4,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "F5",
+        "row": "F",
+        "number": 5,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "F6",
+        "row": "F",
+        "number": 6,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "F7",
+        "row": "F",
+        "number": 7,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "F8",
+        "row": "F",
+        "number": 8,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "F9",
+        "row": "F",
+        "number": 9,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "F10",
+        "row": "F",
+        "number": 10,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "G1",
+        "row": "G",
+        "number": 1,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "G2",
+        "row": "G",
+        "number": 2,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "G3",
+        "row": "G",
+        "number": 3,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "G4",
+        "row": "G",
+        "number": 4,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "G5",
+        "row": "G",
+        "number": 5,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "G6",
+        "row": "G",
+        "number": 6,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "G7",
+        "row": "G",
+        "number": 7,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "G8",
+        "row": "G",
+        "number": 8,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "G9",
+        "row": "G",
+        "number": 9,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "G10",
+        "row": "G",
+        "number": 10,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "H1",
+        "row": "H",
+        "number": 1,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "H2",
+        "row": "H",
+        "number": 2,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "H3",
+        "row": "H",
+        "number": 3,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "H4",
+        "row": "H",
+        "number": 4,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "H5",
+        "row": "H",
+        "number": 5,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "H6",
+        "row": "H",
+        "number": 6,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "H7",
+        "row": "H",
+        "number": 7,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "H8",
+        "row": "H",
+        "number": 8,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "H9",
+        "row": "H",
+        "number": 9,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "H10",
+        "row": "H",
+        "number": 10,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      }
+    ],
+    "show-3": [
+      {
+        "id": "A1",
+        "row": "A",
+        "number": 1,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "A2",
+        "row": "A",
+        "number": 2,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "A3",
+        "row": "A",
+        "number": 3,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "A4",
+        "row": "A",
+        "number": 4,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "A5",
+        "row": "A",
+        "number": 5,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "A6",
+        "row": "A",
+        "number": 6,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "A7",
+        "row": "A",
+        "number": 7,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "A8",
+        "row": "A",
+        "number": 8,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "A9",
+        "row": "A",
+        "number": 9,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "A10",
+        "row": "A",
+        "number": 10,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "B1",
+        "row": "B",
+        "number": 1,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "B2",
+        "row": "B",
+        "number": 2,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "B3",
+        "row": "B",
+        "number": 3,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "B4",
+        "row": "B",
+        "number": 4,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "B5",
+        "row": "B",
+        "number": 5,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "B6",
+        "row": "B",
+        "number": 6,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "B7",
+        "row": "B",
+        "number": 7,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "B8",
+        "row": "B",
+        "number": 8,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "B9",
+        "row": "B",
+        "number": 9,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "B10",
+        "row": "B",
+        "number": 10,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "C1",
+        "row": "C",
+        "number": 1,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "C2",
+        "row": "C",
+        "number": 2,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "C3",
+        "row": "C",
+        "number": 3,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "C4",
+        "row": "C",
+        "number": 4,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "C5",
+        "row": "C",
+        "number": 5,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "C6",
+        "row": "C",
+        "number": 6,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "C7",
+        "row": "C",
+        "number": 7,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "C8",
+        "row": "C",
+        "number": 8,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "C9",
+        "row": "C",
+        "number": 9,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "C10",
+        "row": "C",
+        "number": 10,
+        "category": "STANDARD",
+        "price": 10,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "D1",
+        "row": "D",
+        "number": 1,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "D2",
+        "row": "D",
+        "number": 2,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "D3",
+        "row": "D",
+        "number": 3,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "D4",
+        "row": "D",
+        "number": 4,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "D5",
+        "row": "D",
+        "number": 5,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "D6",
+        "row": "D",
+        "number": 6,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "D7",
+        "row": "D",
+        "number": 7,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "D8",
+        "row": "D",
+        "number": 8,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "D9",
+        "row": "D",
+        "number": 9,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "D10",
+        "row": "D",
+        "number": 10,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "E1",
+        "row": "E",
+        "number": 1,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "E2",
+        "row": "E",
+        "number": 2,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "E3",
+        "row": "E",
+        "number": 3,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "E4",
+        "row": "E",
+        "number": 4,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "E5",
+        "row": "E",
+        "number": 5,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "E6",
+        "row": "E",
+        "number": 6,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "E7",
+        "row": "E",
+        "number": 7,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "E8",
+        "row": "E",
+        "number": 8,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "E9",
+        "row": "E",
+        "number": 9,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "E10",
+        "row": "E",
+        "number": 10,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "F1",
+        "row": "F",
+        "number": 1,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "F2",
+        "row": "F",
+        "number": 2,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "F3",
+        "row": "F",
+        "number": 3,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "F4",
+        "row": "F",
+        "number": 4,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "F5",
+        "row": "F",
+        "number": 5,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "F6",
+        "row": "F",
+        "number": 6,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "F7",
+        "row": "F",
+        "number": 7,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "F8",
+        "row": "F",
+        "number": 8,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "F9",
+        "row": "F",
+        "number": 9,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "F10",
+        "row": "F",
+        "number": 10,
+        "category": "PREMIUM",
+        "price": 15,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "G1",
+        "row": "G",
+        "number": 1,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "G2",
+        "row": "G",
+        "number": 2,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "G3",
+        "row": "G",
+        "number": 3,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "G4",
+        "row": "G",
+        "number": 4,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "G5",
+        "row": "G",
+        "number": 5,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "G6",
+        "row": "G",
+        "number": 6,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "G7",
+        "row": "G",
+        "number": 7,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "G8",
+        "row": "G",
+        "number": 8,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "G9",
+        "row": "G",
+        "number": 9,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "G10",
+        "row": "G",
+        "number": 10,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "H1",
+        "row": "H",
+        "number": 1,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "H2",
+        "row": "H",
+        "number": 2,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "H3",
+        "row": "H",
+        "number": 3,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "H4",
+        "row": "H",
+        "number": 4,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "H5",
+        "row": "H",
+        "number": 5,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "H6",
+        "row": "H",
+        "number": 6,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "H7",
+        "row": "H",
+        "number": 7,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "H8",
+        "row": "H",
+        "number": 8,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "H9",
+        "row": "H",
+        "number": 9,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      },
+      {
+        "id": "H10",
+        "row": "H",
+        "number": 10,
+        "category": "VIP",
+        "price": 25,
+        "state": "AVAILABLE"
+      }
+    ]
+  },
+  "bookings": [
+    {
+      "id": "e965f5c7-6321-4b51-b628-0fd641bf529c",
+      "showId": "show-1",
+      "seatIds": [
+        "A1",
+        "A2"
+      ],
+      "status": "CANCELLED",
+      "totalAmount": 20,
+      "createdAt": "2026-06-16T05:04:11.925Z",
+      "expiresAt": "2026-06-16T05:09:11.925Z"
+    },
+    {
+      "id": "9bd66845-7e80-4686-ad4b-1ab2e0db5bf4",
+      "showId": "show-1",
+      "seatIds": [
+        "A1",
+        "A2"
+      ],
+      "status": "CANCELLED",
+      "totalAmount": 20,
+      "createdAt": "2026-06-19T04:47:26.588Z",
+      "expiresAt": "2026-06-19T04:52:26.588Z"
+    }
+  ]
+}

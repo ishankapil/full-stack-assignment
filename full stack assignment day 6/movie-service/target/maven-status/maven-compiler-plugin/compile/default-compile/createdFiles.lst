@@ -1,0 +1,7 @@
+com\example\movie\controller\MovieController.class
+com\example\movie\MovieApplication.class
+com\example\movie\controller\ShowController.class
+com\example\movie\controller\TheatreController.class
+com\example\movie\model\Movie.class
+com\example\movie\model\Theatre.class
+com\example\movie\model\Show.class

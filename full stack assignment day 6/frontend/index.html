@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CinePass - Premium Movie Booking Gateway</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="logo">
+      <i class="fa-solid fa-ticket"></i> CinePass
+    </div>
+    <div class="user-nav" id="userNav" style="display: none;">
+      <div class="user-info">
+        Welcome, <span id="navUsername">User</span>
+      </div>
+      <button class="btn btn-secondary btn-sm btn-danger" onclick="logout()">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main>
+    
+    <!-- AUTHENTICATION PANELS (Login/Register) -->
+    <div class="glass-panel auth-container" id="authSection">
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="loginTab" onclick="switchAuthTab('login')">Login</button>
+        <button class="auth-tab" id="registerTab" onclick="switchAuthTab('register')">Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="auth-form-group">
+          <label for="loginUser">Username</label>
+          <input type="text" id="loginUser" required placeholder="Enter your username">
+        </div>
+        <div class="auth-form-group">
+          <label for="loginPass">Password</label>
+          <input type="password" id="loginPass" required placeholder="Enter your password">
+        </div>
+        <button type="submit" class="btn" style="width: 100%; margin-top: 1rem;">
+          <i class="fa-solid fa-right-to-bracket"></i> Login
+        </button>
+      </form>
+
+      <!-- Register Form (Hidden by default) -->
+      <form id="registerForm" onsubmit="handleRegister(event)" style="display: none;">
+        <div class="auth-form-group">
+          <label for="regUser">Username</label>
+          <input type="text" id="regUser" required placeholder="Create username">
+        </div>
+        <div class="auth-form-group">
+          <label for="regName">Full Name</label>
+          <input type="text" id="regName" required placeholder="Enter your full name">
+        </div>
+        <div class="auth-form-group">
+          <label for="regPass">Password</label>
+          <input type="password" id="regPass" required placeholder="Create password">
+        </div>
+        <button type="submit" class="btn" style="width: 100%; margin-top: 1rem;">
+          <i class="fa-solid fa-user-plus"></i> Create Account
+        </button>
+      </form>
+    </div>
+
+    <!-- MAIN DASHBOARD (Visible when logged in) -->
+    <div class="dashboard" id="dashboardSection">
+      
+      <!-- Movie Catalog -->
+      <section>
+        <h2 class="section-title">Now Showing</h2>
+        <div class="movie-grid" id="movieGrid">
+          <!-- Movie cards will be loaded here dynamically -->
+          <div class="glass-panel" style="padding: 2rem; text-align: center; grid-column: 1/-1;">
+            <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 2rem; color: #6366f1;"></i>
+            <p style="margin-top: 1rem;">Loading movie catalog...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Booking History -->
+      <section class="bookings-section">
+        <h2 class="section-title">My Bookings</h2>
+        <div class="booking-list" id="bookingList">
+          <!-- Bookings will be loaded here dynamically -->
+          <div class="glass-panel" style="padding: 2rem; text-align: center;">
+            <p style="color: var(--text-secondary);">No bookings made yet.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- BOOKING MODAL -->
+  <div class="modal-overlay" id="bookingModal">
+    <div class="glass-panel modal">
+      <div class="modal-header">
+        <h3 class="modal-movie-title" id="modalMovieTitle">Movie Title</h3>
+        <button class="modal-close" onclick="closeBookingModal()">&times;</button>
+      </div>
+      <p class="modal-movie-details" id="modalMovieGenre">Sci-Fi / Action</p>
+      
+      <form onsubmit="confirmBooking(event)">
+        <div class="auth-form-group" style="margin-bottom: 1rem;">
+          <label for="bookingTheatre">Select Theatre</label>
+          <select id="bookingTheatre" required onchange="onTheatreSelected()"></select>
+        </div>
+
+        <div class="auth-form-group" style="margin-bottom: 1rem;">
+          <label for="bookingShow">Select Showtime</label>
+          <select id="bookingShow" required onchange="onShowSelected()"></select>
+        </div>
+
+        <div id="availabilityContainer" style="display:none; margin-bottom:1rem; padding:0.75rem; border-radius:8px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1);">
+          <div style="display:flex; justify-content:space-between; margin-bottom:0.25rem; font-size: 0.9rem;">
+            <span>Seats Available:</span>
+            <span id="availSeatsValue" style="font-weight:bold; color:#a855f7;">-</span>
+          </div>
+          <div style="font-size:0.8rem; color:#a3a3a3; display:flex; justify-content:space-between; align-items:center;">
+            <span>API Latency:</span>
+            <span id="latencyValue" class="latency-badge">-</span>
+          </div>
+        </div>
+
+        <div class="auth-form-group" style="margin-bottom: 1.5rem;">
+          <label for="bookingSeats">Number of Seats</label>
+          <input type="number" id="bookingSeats" min="1" max="10" value="1" required oninput="calculateTotal()">
+        </div>
+        
+        <div class="booking-calc">
+          <span>Total Price:</span>
+          <span class="booking-total" id="bookingTotal">$0.00</span>
+        </div>
+        
+        <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+          <button type="button" class="btn btn-secondary" onclick="closeBookingModal()">Cancel</button>
+          <button type="submit" class="btn">
+            <i class="fa-solid fa-circle-check"></i> Book Now
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- JavaScript App Logic -->
+  <script>
+    const GATEWAY_URL = 'http://localhost:8080';
+    let movies = [];
+    let selectedMovie = null;
+
+    // Toast Notification helper
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+      
+      const icon = type === 'success' ? 'fa-circle-check' : 'fa-triangle-exclamation';
+      toast.innerHTML = `
+        <i class="fa-solid ${icon}"></i>
+        <span>${message}</span>
+      `;
+      
+      container.appendChild(toast);
+      
+      // Auto remove
+      setTimeout(() => {
+        toast.style.animation = 'slideInRight 0.3s reverse forwards';
+        setTimeout(() => {
+          container.removeChild(toast);
+        }, 300);
+      }, 3000);
+    }
+
+    // Switch between Login and Register tabs
+    function switchAuthTab(tab) {
+      const loginTab = document.getElementById('loginTab');
+      const registerTab = document.getElementById('registerTab');
+      const loginForm = document.getElementById('loginForm');
+      const registerForm = document.getElementById('registerForm');
+
+      if (tab === 'login') {
+        loginTab.classList.add('active');
+        registerTab.classList.remove('active');
+        loginForm.style.display = 'block';
+        registerForm.style.display = 'none';
+      } else {
+        registerTab.classList.add('active');
+        loginTab.classList.remove('active');
+        registerForm.style.display = 'block';
+        loginForm.style.display = 'none';
+      }
+    }
+
+    // Handle User Registration
+    async function handleRegister(e) {
+      e.preventDefault();
+      const username = document.getElementById('regUser').value;
+      const name = document.getElementById('regName').value;
+      const password = document.getElementById('regPass').value;
+
+      try {
+        const response = await fetch(`${GATEWAY_URL}/auth/register`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ username, name, password })
+        });
+
+        const data = await response.json();
+        
+        if (response.ok) {
+          showToast('Registration successful! Please login.');
+          document.getElementById('registerForm').reset();
+          switchAuthTab('login');
+        } else {
+          showToast(data.error || 'Registration failed', 'error');
+        }
+      } catch (err) {
+        showToast('Cannot connect to authentication service', 'error');
+      }
+    }
+
+    // Handle User Login
+    async function handleLogin(e) {
+      e.preventDefault();
+      const username = document.getElementById('loginUser').value;
+      const password = document.getElementById('loginPass').value;
+
+      try {
+        const response = await fetch(`${GATEWAY_URL}/auth/login`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ username, password })
+        });
+
+        const data = await response.json();
+        
+        if (response.ok) {
+          localStorage.setItem('token', data.token);
+          localStorage.setItem('username', data.username);
+          localStorage.setItem('name', data.name);
+          
+          showToast(`Welcome back, ${data.name}!`);
+          document.getElementById('loginForm').reset();
+          checkAuthStatus();
+        } else {
+          showToast(data.error || 'Login failed', 'error');
+        }
+      } catch (err) {
+        showToast('Cannot connect to authentication service', 'error');
+      }
+    }
+
+    // Logout User
+    function logout() {
+      localStorage.clear();
+      showToast('Logged out successfully.');
+      checkAuthStatus();
+    }
+
+    // Check auth state and toggle views
+    function checkAuthStatus() {
+      const token = localStorage.getItem('token');
+      const name = localStorage.getItem('name');
+      const authSection = document.getElementById('authSection');
+      const dashboardSection = document.getElementById('dashboardSection');
+      const userNav = document.getElementById('userNav');
+      const navUsername = document.getElementById('navUsername');
+
+      if (token) {
+        authSection.style.display = 'none';
+        dashboardSection.style.display = 'flex';
+        userNav.style.display = 'flex';
+        navUsername.textContent = name;
+        
+        // Load data from secured gateway APIs
+        loadMovies();
+        loadBookings();
+      } else {
+        authSection.style.display = 'block';
+        dashboardSection.style.display = 'none';
+        userNav.style.display = 'none';
+      }
+    }
+
+    // Load Movies catalog through the gateway (Protected endpoint)
+    async function loadMovies() {
+      const token = localStorage.getItem('token');
+      const movieGrid = document.getElementById('movieGrid');
+      
+      try {
+        const response = await fetch(`${GATEWAY_URL}/movies`, {
+          headers: {
+            'Authorization': `Bearer ${token}`
+          }
+        });
+
+        if (response.status === 401) {
+          showToast('Session expired. Please log in again.', 'error');
+          logout();
+          return;
+        }
+
+        const data = await response.json();
+        
+        if (response.ok) {
+          movies = data;
+          renderMovies();
+        } else {
+          movieGrid.innerHTML = `
+            <div class="glass-panel" style="padding: 2rem; text-align: center; grid-column: 1/-1;">
+              <p style="color: var(--text-secondary);">${data.error || 'Failed to load movies'}</p>
+            </div>`;
+        }
+      } catch (err) {
+        movieGrid.innerHTML = `
+          <div class="glass-panel" style="padding: 2rem; text-align: center; grid-column: 1/-1;">
+            <p style="color: var(--text-secondary);">Error contacting API Gateway.</p>
+          </div>`;
+      }
+    }
+
+    // Render Movie Cards
+    function renderMovies() {
+      const movieGrid = document.getElementById('movieGrid');
+      
+      if (movies.length === 0) {
+        movieGrid.innerHTML = `
+          <div class="glass-panel" style="padding: 2rem; text-align: center; grid-column: 1/-1;">
+            <p style="color: var(--text-secondary);">No movies currently playing.</p>
+          </div>`;
+        return;
+      }
+
+      movieGrid.innerHTML = movies.map(movie => `
+        <div class="glass-panel movie-card">
+          <div class="movie-poster">
+            <span class="movie-genre">${movie.genre}</span>
+            <span class="movie-price">$${movie.price.toFixed(2)}</span>
+          </div>
+          <div class="movie-info">
+            <h3>${movie.title}</h3>
+            <p>${movie.description}</p>
+            <button class="btn" style="width: 100%;" onclick="openBookingModal(${movie.id})">
+              <i class="fa-solid fa-ticket"></i> Book Ticket
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Load User Booking history through the gateway (Protected endpoint)
+    async function loadBookings() {
+      const token = localStorage.getItem('token');
+      const username = localStorage.getItem('username');
+      const bookingList = document.getElementById('bookingList');
+
+      try {
+        const response = await fetch(`${GATEWAY_URL}/booking/user/${username}`, {
+          headers: {
+            'Authorization': `Bearer ${token}`
+          }
+        });
+
+        if (response.ok) {
+          const bookings = await response.json();
+          renderBookings(bookings);
+        }
+      } catch (err) {
+        logger.error('Failed to load bookings:', err);
+      }
+    }
+
+    // Render Bookings List
+    function renderBookings(bookings) {
+      const bookingList = document.getElementById('bookingList');
+
+      if (bookings.length === 0) {
+        bookingList.innerHTML = `
+          <div class="glass-panel" style="padding: 2rem; text-align: center;">
+            <p style="color: var(--text-secondary);">You have no movie bookings yet.</p>
+          </div>`;
+        return;
+      }
+
+      // Format date helper
+      const formatDate = (dateString) => {
+        const d = new Date(dateString);
+        return d.toLocaleDateString() + ' ' + d.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+      };
+
+      bookingList.innerHTML = bookings.map(b => `
+        <div class="glass-panel booking-card">
+          <div class="booking-header">
+            <span class="booking-id">ID: ${b.id}</span>
+            <h4 class="booking-title">${b.movieTitle}</h4>
+          </div>
+          <div class="booking-details">
+            <div class="booking-detail-item">
+              <span class="booking-label">Seats</span>
+              <span class="booking-value">${b.seats}</span>
+            </div>
+            <div class="booking-detail-item">
+              <span class="booking-label">Total Price</span>
+              <span class="booking-value" style="color: #a855f7;">$${b.totalPrice.toFixed(2)}</span>
+            </div>
+            <div class="booking-detail-item">
+              <span class="booking-label">Booking Time</span>
+              <span class="booking-value">${formatDate(b.bookingTime)}</span>
+            </div>
+          </div>
+          <span class="badge">${b.status}</span>
+        </div>
+      `).join('');
+    }
+
+    let theatres = [];
+    let shows = [];
+    let selectedShow = null;
+
+    // Open booking modal
+    async function openBookingModal(movieId) {
+      selectedMovie = movies.find(m => m.id === movieId);
+      if (!selectedMovie) return;
+
+      document.getElementById('modalMovieTitle').textContent = selectedMovie.title;
+      document.getElementById('modalMovieGenre').textContent = selectedMovie.genre;
+      document.getElementById('bookingSeats').value = 1;
+      
+      // Clear dropdowns
+      const theatreSelect = document.getElementById('bookingTheatre');
+      const showSelect = document.getElementById('bookingShow');
+      theatreSelect.innerHTML = '<option value="">-- Select Theatre --</option>';
+      showSelect.innerHTML = '<option value="">-- Select Showtime --</option>';
+      
+      document.getElementById('availabilityContainer').style.display = 'none';
+      document.getElementById('bookingModal').style.display = 'flex';
+      
+      calculateTotal();
+
+      // Fetch theatres and shows for this movie
+      const token = localStorage.getItem('token');
+      try {
+        // Fetch all theatres
+        const tResponse = await fetch(`${GATEWAY_URL}/theatres`, {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        theatres = await tResponse.json();
+
+        // Fetch shows for this movie
+        const sResponse = await fetch(`${GATEWAY_URL}/shows?movieId=${movieId}`, {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        shows = await sResponse.json();
+
+        // Populate theatres that have shows for this movie
+        const activeTheatreIds = [...new Set(shows.map(s => s.theatreId))];
+        const activeTheatres = theatres.filter(t => activeTheatreIds.includes(t.id));
+
+        theatreSelect.innerHTML = '<option value="">-- Select Theatre --</option>' + 
+          activeTheatres.map(t => `<option value="${t.id}">${t.name} - ${t.location}</option>`).join('');
+
+      } catch (err) {
+        showToast('Failed to load theatres or shows from gateway', 'error');
+      }
+    }
+
+    // Handle theatre selection
+    function onTheatreSelected() {
+      const theatreId = parseInt(document.getElementById('bookingTheatre').value);
+      const showSelect = document.getElementById('bookingShow');
+      showSelect.innerHTML = '<option value="">-- Select Showtime --</option>';
+      document.getElementById('availabilityContainer').style.display = 'none';
+      selectedShow = null;
+
+      if (!theatreId) return;
+
+      // Filter shows for selected theatre
+      const theatreShows = shows.filter(s => s.theatreId === theatreId);
+      showSelect.innerHTML = '<option value="">-- Select Showtime --</option>' + 
+        theatreShows.map(s => `<option value="${s.id}">${s.showTime}</option>`).join('');
+    }
+
+    // Handle show selection & check availability
+    async function onShowSelected() {
+      const showId = parseInt(document.getElementById('bookingShow').value);
+      const container = document.getElementById('availabilityContainer');
+      const seatsValue = document.getElementById('availSeatsValue');
+      const latencyValue = document.getElementById('latencyValue');
+
+      if (!showId) {
+        container.style.display = 'none';
+        selectedShow = null;
+        return;
+      }
+
+      selectedShow = shows.find(s => s.id === showId);
+      
+      const token = localStorage.getItem('token');
+      const startTime = performance.now();
+      
+      try {
+        // Fetch show availability and measure latency
+        const response = await fetch(`${GATEWAY_URL}/shows/${showId}/availability`, {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const duration = (performance.now() - startTime).toFixed(0);
+        
+        if (response.ok) {
+          const avail = await response.json();
+          seatsValue.textContent = `${avail.availableSeats} / ${avail.totalSeats}`;
+          
+          // Style latency badge
+          if (duration < 60) {
+            latencyValue.className = 'latency-badge latency-fast';
+            latencyValue.innerHTML = `<i class="fa-solid fa-bolt"></i> ${duration}ms (Redis Cached)`;
+          } else {
+            latencyValue.className = 'latency-badge latency-slow';
+            latencyValue.innerHTML = `<i class="fa-solid fa-server"></i> ${duration}ms (DB Read / Latency Sleep)`;
+          }
+          
+          container.style.display = 'block';
+        } else {
+          container.style.display = 'none';
+        }
+      } catch (err) {
+        container.style.display = 'none';
+      }
+    }
+
+    // Close booking modal
+    function closeBookingModal() {
+      document.getElementById('bookingModal').style.display = 'none';
+      selectedMovie = null;
+      selectedShow = null;
+    }
+
+    // Calculate total price in modal
+    function calculateTotal() {
+      if (!selectedMovie) return;
+      const seats = parseInt(document.getElementById('bookingSeats').value) || 0;
+      const total = selectedMovie.price * seats;
+      document.getElementById('bookingTotal').textContent = `$${total.toFixed(2)}`;
+    }
+
+    // Confirm booking request through the gateway (Protected endpoint)
+    async function confirmBooking(e) {
+      e.preventDefault();
+      if (!selectedMovie) return;
+      if (!selectedShow) {
+        showToast('Please select a theatre and showtime', 'error');
+        return;
+      }
+
+      const token = localStorage.getItem('token');
+      const username = localStorage.getItem('username');
+      const seats = parseInt(document.getElementById('bookingSeats').value);
+
+      try {
+        const response = await fetch(`${GATEWAY_URL}/booking/create`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify({
+            username: username,
+            showId: selectedShow.id,
+            seats: seats
+          })
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          showToast(`Successfully booked ${seats} ticket(s) for ${selectedMovie.title} at ${selectedShow.showTime}!`);
+          closeBookingModal();
+          // Reload bookings
+          loadBookings();
+        } else {
+          showToast(data.error || 'Failed to complete booking', 'error');
+        }
+      } catch (err) {
+        showToast('Error communicating with gateway', 'error');
+      }
+    }
+
+    // Page Load Initializer
+    window.onload = checkAuthStatus;
+  </script>
+</body>
+</html>

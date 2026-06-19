@@ -1,0 +1,21 @@
+{
+  "name": "movie-seat-booking-notification",
+  "version": "1.0.0",
+  "description": "Notification & Logging consumer service for CinePass bookings",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "ts-node-dev --respawn --transpile-only src/index.ts"
+  },
+  "dependencies": {
+    "movie-seat-booking-system": "file:..",
+    "ws": "^8.16.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.7",
+    "@types/ws": "^8.5.10",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.4.5"
+  }
+}

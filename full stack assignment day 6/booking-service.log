@@ -1,0 +1,19 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.0)
+
+2026-06-16T10:21:30.169+05:30  INFO 21872 --- [booking-service] [           main] com.example.booking.BookingApplication   : Starting BookingApplication v0.0.1-SNAPSHOT using Java 23.0.1 with PID 21872 (C:\Users\HP\.gemini\antigravity\scratch\movie-booking-app\booking-service\target\booking-service-0.0.1-SNAPSHOT.jar started by HP in C:\Users\HP\.gemini\antigravity\scratch\movie-booking-app)
+2026-06-16T10:21:30.176+05:30  INFO 21872 --- [booking-service] [           main] com.example.booking.BookingApplication   : No active profile set, falling back to 1 default profile: "default"
+2026-06-16T10:21:32.569+05:30  INFO 21872 --- [booking-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8083 (http)
+2026-06-16T10:21:32.628+05:30  INFO 21872 --- [booking-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-06-16T10:21:32.629+05:30  INFO 21872 --- [booking-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.33]
+2026-06-16T10:21:32.701+05:30  INFO 21872 --- [booking-service] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-06-16T10:21:32.704+05:30  INFO 21872 --- [booking-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2366 ms
+2026-06-16T10:21:33.887+05:30  INFO 21872 --- [booking-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8083 (http) with context path '/'
+2026-06-16T10:21:33.927+05:30  INFO 21872 --- [booking-service] [           main] com.example.booking.BookingApplication   : Started BookingApplication in 5.09 seconds (process running for 6.465)

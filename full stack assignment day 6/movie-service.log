@@ -1,0 +1,22 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.0)
+
+2026-06-16T10:21:18.979+05:30  INFO 17684 --- [movie-service] [           main] com.example.movie.MovieApplication       : Starting MovieApplication v0.0.1-SNAPSHOT using Java 23.0.1 with PID 17684 (C:\Users\HP\.gemini\antigravity\scratch\movie-booking-app\movie-service\target\movie-service-0.0.1-SNAPSHOT.jar started by HP in C:\Users\HP\.gemini\antigravity\scratch\movie-booking-app)
+2026-06-16T10:21:18.986+05:30  INFO 17684 --- [movie-service] [           main] com.example.movie.MovieApplication       : No active profile set, falling back to 1 default profile: "default"
+2026-06-16T10:21:20.899+05:30  INFO 17684 --- [movie-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-06-16T10:21:20.913+05:30  INFO 17684 --- [movie-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-06-16T10:21:21.006+05:30  INFO 17684 --- [movie-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 33 ms. Found 0 Redis repository interfaces.
+2026-06-16T10:21:22.369+05:30  INFO 17684 --- [movie-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8082 (http)
+2026-06-16T10:21:22.403+05:30  INFO 17684 --- [movie-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-06-16T10:21:22.404+05:30  INFO 17684 --- [movie-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.33]
+2026-06-16T10:21:22.482+05:30  INFO 17684 --- [movie-service] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-06-16T10:21:22.485+05:30  INFO 17684 --- [movie-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 3302 ms
+2026-06-16T10:21:25.557+05:30  INFO 17684 --- [movie-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8082 (http) with context path '/'
+2026-06-16T10:21:25.628+05:30  INFO 17684 --- [movie-service] [           main] com.example.movie.MovieApplication       : Started MovieApplication in 7.899 seconds (process running for 9.451)
